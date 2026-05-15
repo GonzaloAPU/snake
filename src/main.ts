@@ -76,7 +76,8 @@ function moveSnake(): void {
     newHead.y >= rows
   ) {
     isGameOver = true;
-    alert("Game Over");
+    
+    resetGame();
     return;
   }
 
@@ -121,6 +122,28 @@ document.addEventListener("keydown", (event: KeyboardEvent) => {
     direction = { x: 1, y: 0 };
   }
 });
+
+function resetGame(): void {
+  // 1. Devolvemos la serpiente a su posición e inicial inicial
+  snake.length = 0; // Vacía el array actual
+  snake.push(
+    { x: 10, y: 10 },
+    { x: 9, y: 10 },
+    { x: 8, y: 10 }
+  );
+
+  // 2. Reseteamos la dirección (yendo a la derecha)
+  direction = { x: 1, y: 0 };
+
+  // 3. Generamos comida en un lugar nuevo
+  generateFood();
+
+  // 4. Volvemos a poner la bandera en false para que vuelva a caminar
+  isGameOver = false;
+
+  // 5. Redibujamos el estado inicial limpio
+  drawGame();
+}
 
 createBoard();
 drawGame();
