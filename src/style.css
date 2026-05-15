@@ -1,0 +1,30 @@
+body {
+  background-color: #111;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+#gameBoard {
+  width: 400px;
+  height: 400px;
+  margin: 20px auto;
+  display: grid;
+  grid-template-columns: repeat(20, 1fr);
+  grid-template-rows: repeat(20, 1fr);
+  border: 3px solid white;
+}
+
+.cell {
+  border: 1px solid #000000;
+  box-sizing: border-box;
+}
+
+.snake {
+  background-color: limegreen;
+}
+
+.food {
+  background-color: red;
+  border-radius: 50%;
+}
